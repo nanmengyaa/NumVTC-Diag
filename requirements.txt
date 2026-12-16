@@ -1,0 +1,15 @@
+# CPU verification and figures. Tested on Linux x86-64 with CPython 3.12.16.
+# Use a separate environment for each model inventory.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.61.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.4
+packaging==26.4
+pillow==13.0.0
+pyarrow==26.0.1
+pyparsing==3.3.3
+python-dateutil==4.0.0
+RapidFuzz==3.14.6
+tzdata==2026.6

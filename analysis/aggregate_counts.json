@@ -1,0 +1,248 @@
+{
+  "source": "Study aggregates for full-page edits, paired receipt totals and batch comparisons. No per-page observations.",
+  "edits": [
+    {
+      "cohort": "Random",
+      "seed": 20261206,
+      "all_pages": [
+        200,
+        1645,
+        1297,
+        5609,
+        -6.2,
+        -7.56,
+        -4.71
+      ],
+      "common_success": [
+        196,
+        1610,
+        1223,
+        5477,
+        -7.07,
+        -8.06,
+        -6.06
+      ]
+    },
+    {
+      "cohort": "Random",
+      "seed": 20261207,
+      "all_pages": [
+        200,
+        1639,
+        1253,
+        5609,
+        -6.88,
+        -8.15,
+        -5.49
+      ],
+      "common_success": [
+        199,
+        1634,
+        1226,
+        5579,
+        -7.31,
+        -8.36,
+        -6.3
+      ]
+    },
+    {
+      "cohort": "Random",
+      "seed": 20261208,
+      "all_pages": [
+        200,
+        1675,
+        1293,
+        5609,
+        -6.81,
+        -8.1,
+        -5.44
+      ],
+      "common_success": [
+        196,
+        1647,
+        1240,
+        5497,
+        -7.4,
+        -8.48,
+        -6.28
+      ]
+    },
+    {
+      "cohort": "Permuted",
+      "seed": 20261206,
+      "all_pages": [
+        200,
+        1668,
+        1432,
+        5662,
+        -4.17,
+        -10.39,
+        7.23
+      ],
+      "common_success": [
+        195,
+        1621,
+        1084,
+        5537,
+        -9.7,
+        -10.99,
+        -8.47
+      ]
+    },
+    {
+      "cohort": "Permuted",
+      "seed": 20261207,
+      "all_pages": [
+        200,
+        2719,
+        1792,
+        5662,
+        -16.37,
+        -29.71,
+        -9.19
+      ],
+      "common_success": [
+        194,
+        1652,
+        1055,
+        5500,
+        -10.85,
+        -12.22,
+        -9.51
+      ]
+    },
+    {
+      "cohort": "Permuted",
+      "seed": 20261208,
+      "all_pages": [
+        200,
+        1698,
+        1788,
+        5662,
+        1.59,
+        -11.39,
+        27.01
+      ],
+      "common_success": [
+        195,
+        1630,
+        1064,
+        5532,
+        -10.23,
+        -11.5,
+        -8.97
+      ]
+    }
+  ],
+  "receipt_totals": {
+    "M1-Para": {
+      "both_correct_M0_only_candidate_only_both_wrong": [
+        196,
+        19,
+        10,
+        122
+      ],
+      "reported_hits_M0_candidate": [
+        215,
+        206
+      ],
+      "record_delta_and_ci": [
+        -2.59,
+        -5.76,
+        0.29
+      ],
+      "cluster_ci": [
+        -5.76,
+        0.29
+      ],
+      "miss_by_M0": [
+        6,
+        3,
+        1
+      ],
+      "miss_by_M1-Para": [
+        9,
+        7,
+        3
+      ]
+    },
+    "M1": {
+      "both_correct_M0_only_candidate_only_both_wrong": [
+        202,
+        13,
+        27,
+        105
+      ],
+      "reported_hits_M0_candidate": [
+        215,
+        229
+      ],
+      "record_delta_and_ci": [
+        4.03,
+        0.58,
+        7.78
+      ],
+      "cluster_ci": [
+        0.58,
+        7.56
+      ],
+      "miss_by_M0": [
+        9,
+        10,
+        8
+      ],
+      "miss_by_M1": [
+        3,
+        5,
+        5
+      ]
+    }
+  },
+  "miss_columns": [
+    "row",
+    "slot",
+    "value"
+  ],
+  "shared_disagreements": 12,
+  "batch_checks": [
+    {
+      "group": "synthetic",
+      "batch": 5,
+      "pairs_pages": [
+        60,
+        10
+      ],
+      "numeric_sequences_equal": 29,
+      "single_batched_total_flips": [
+        1335,
+        1339,
+        1588,
+        28
+      ]
+    },
+    {
+      "group": "receipt",
+      "batch": 8,
+      "pairs_pages": [
+        25,
+        5
+      ],
+      "numeric_sequences_equal": 7,
+      "single_batched_total_flips": [
+        795,
+        815,
+        1080,
+        48
+      ]
+    }
+  ],
+  "edit_columns": [
+    "sources",
+    "M0 edits",
+    "M1-Para edits",
+    "reference numbers",
+    "difference pp",
+    "low pp",
+    "high pp"
+  ]
+}

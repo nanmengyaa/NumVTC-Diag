@@ -1,0 +1,20 @@
+# DeepSeek input preparation used this inventory with torch 2.6.0+cu124 and torchvision 0.21.0+cu124.
+# The build uses local assets without GPU computation. Fitting and decoding require a compatible GPU.
+# Observed direct dependencies in the audit environment (CPython 3.12.16, Linux).
+# Historical GPU training and inference were not rerun. This is not a full environment lock.
+-r requirements-core.txt
+pyarrow==26.0.0
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors==0.8.0
+accelerate==1.15.0
+sentencepiece==0.2.2
+scikit-learn==1.9.1
+einops==0.8.2
+addict==2.4.0
+easydict==1.13
+# Imported by the external DeepSeek implementation. FlashAttention is optional in eager mode.
+requests==2.34.2
+tqdm==4.70.1

@@ -1,0 +1,5 @@
+# Shared direct dependencies for the DeepSeek workflow. Install via requirements-gpu.txt.
+numpy==2.5.4
+matplotlib==3.11.2
+Pillow==13.0.0
+RapidFuzz==3.14.6

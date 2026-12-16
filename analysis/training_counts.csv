@@ -1,0 +1,5 @@
+model,original,random,permuted,table,targets_including_eos,span_tokens,span_tokens_without_digit,digit_characters
+M0,1600,0,0,0,1419502,70175,5736,125244
+M1-Para,600,500,500,0,1419502,70175,5736,125244
+M1,500,500,400,200,1389209,176815,33911,320261
+M1-Linear,500,500,400,200,1389209,176815,33911,320261

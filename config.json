@@ -1,0 +1,100 @@
+{
+  "study": "NumVTC-Diag",
+  "review_version": "14.7",
+  "data": {
+    "corpus": "Salesforce/wikitext",
+    "config": "wikitext-103-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "receipts": "urbikn/sroie-datasetv2 v4",
+    "receipts_records": 347,
+    "receipts_image_clusters": 344,
+    "cord": {
+      "dataset": "naver-clova-ix/cord-v2",
+      "split": "validation",
+      "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+      "records": 100
+    }
+  },
+  "manifests": {
+    "composition": "analysis/training_counts.csv",
+    "model_revisions": "analysis/historical_aggregates.json",
+    "source_hashes": "provenance.csv"
+  },
+  "canvas": {
+    "pixels": [
+      1280,
+      1280
+    ],
+    "margin": 64,
+    "paragraph_font": "DejaVu Sans",
+    "paragraph_px": 20,
+    "line_step": 27,
+    "dense_font_px": 14
+  },
+  "training": {
+    "models": [
+      "M0",
+      "M1-Para",
+      "M1",
+      "M1-Linear"
+    ],
+    "seeds": [
+      20261206,
+      20261207,
+      20261208
+    ],
+    "pages": 1600,
+    "epochs": 1,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "batch": 1,
+    "accumulation": 4,
+    "updates": 400,
+    "clip_norm": 1.0,
+    "rank": 16,
+    "alpha": 32,
+    "projections": 48,
+    "trainable": 1966080,
+    "target_includes_eos": true
+  },
+  "tiny_adapter_decode": {
+    "budget": 64,
+    "positions_with_separators": 73,
+    "prompt_after_image": "\nFree OCR.",
+    "max_new_tokens": 2048,
+    "batch": 8,
+    "sample": false,
+    "beams": 1,
+    "precision": "BF16",
+    "repetition_penalty": 1.0
+  },
+  "paired_bootstrap": {
+    "draws": 5000,
+    "historical_dense": 20261206,
+    "per_version_S12": 20261209,
+    "matched_seed_export": 20261210,
+    "receipt_records_or_image_clusters": 20261210,
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "method": "linear"
+  },
+  "endpoints": {
+    "validation": {
+      "sources": 200,
+      "changed": 5609,
+      "reference_numbers": 5609
+    },
+    "permuted": {
+      "sources": 200,
+      "changed": 4006,
+      "reference_numbers": 5662
+    },
+    "dense": {
+      "sources": 120,
+      "targets": 22769
+    }
+  }
+}

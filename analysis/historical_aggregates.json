@@ -1,0 +1,91 @@
+{
+  "dense": [
+    {
+      "model": "Tiny",
+      "ref_words": 829,
+      "output_words": 31237,
+      "markup_words": 29798,
+      "word_edits": 30576,
+      "pct": 3688.299155609168
+    },
+    {
+      "model": "Base",
+      "ref_words": 829,
+      "output_words": 28016,
+      "markup_words": 27124,
+      "word_edits": 27239,
+      "pct": 3285.765983112183
+    },
+    {
+      "model": "M0",
+      "ref_words": 829,
+      "output_words": 29631,
+      "markup_words": 27416,
+      "word_edits": 28927,
+      "pct": 3489.3848009650183
+    },
+    {
+      "model": "M1-Para",
+      "ref_words": 829,
+      "output_words": 28765,
+      "markup_words": 27132,
+      "word_edits": 28066,
+      "pct": 3385.524728588661
+    },
+    {
+      "model": "M1",
+      "ref_words": 829,
+      "output_words": 1654,
+      "markup_words": 0,
+      "word_edits": 865,
+      "pct": 104.34258142340168
+    },
+    {
+      "model": "M2",
+      "ref_words": 829,
+      "output_words": 9339,
+      "markup_words": 7925,
+      "word_edits": 8604,
+      "pct": 1037.8769601930037
+    },
+    {
+      "model": "M1-2ep",
+      "ref_words": 829,
+      "output_words": 1194,
+      "markup_words": 0,
+      "word_edits": 395,
+      "pct": 47.647768395657415
+    },
+    {
+      "model": "M1-Proj",
+      "ref_words": 829,
+      "output_words": 1466,
+      "markup_words": 0,
+      "word_edits": 678,
+      "pct": 81.78528347406514
+    }
+  ],
+  "models": {
+    "deepseek-ai/DeepSeek-OCR": {
+      "revision": "85e6bd6bd82f5afbcf9ed8513041b30932bb7fcd",
+      "hf_revision": null,
+      "weights": {
+        "total": 3336106240
+      }
+    },
+    "deepseek-ai/DeepSeek-OCR-2": {
+      "revision": "9f0b15f7f912cd9a0482885af6643215bbb1bafa",
+      "hf_revision": "aaa02f3811945a91062062994c5c4a3f4c0af2b0",
+      "weights": {
+        "total": 3389119360
+      }
+    },
+    "Qwen/Qwen2.5-VL-7B-Instruct": {
+      "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "hf_revision": null,
+      "weights": {
+        "total": 8292166656
+      }
+    }
+  }
+}

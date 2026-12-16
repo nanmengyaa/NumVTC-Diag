@@ -1,0 +1,176 @@
+{
+  "records": 347,
+  "unique_images": 344,
+  "cluster_size_hist": {
+    "1": 341,
+    "2": 3
+  },
+  "models": [
+    "M0",
+    "M1-Para",
+    "M1"
+  ],
+  "three_way_correct": {
+    "000": 102,
+    "001": 20,
+    "010": 3,
+    "011": 7,
+    "100": 5,
+    "101": 14,
+    "110": 8,
+    "111": 188
+  },
+  "mapping": {
+    "mapped": 317,
+    "ambiguous_reference": 29,
+    "not_in_box_transcription": 1
+  },
+  "planned": {
+    "candidate": "M1-Para",
+    "disagreements": 29,
+    "unique_images": 29,
+    "failure_strata": {
+      "both_success": [
+        268,
+        185,
+        9,
+        5,
+        69
+      ],
+      "A_failed": [
+        17,
+        3,
+        0,
+        3,
+        11
+      ],
+      "B_failed": [
+        20,
+        2,
+        8,
+        0,
+        10
+      ],
+      "both_failed": [
+        42,
+        6,
+        2,
+        2,
+        32
+      ]
+    },
+    "misses": {
+      "M0": {
+        "frozen_reason": {
+          "ambiguous_or_missing_output_slot": 3,
+          "value_mismatch": 1,
+          "no_corresponding_output_row": 6
+        },
+        "exact_anywhere": 4
+      },
+      "M1-Para": {
+        "frozen_reason": {
+          "value_mismatch": 3,
+          "ambiguous_or_missing_output_slot": 7,
+          "no_corresponding_output_row": 9
+        },
+        "exact_anywhere": 9
+      }
+    },
+    "legacy_row_mismatches": 0,
+    "record_ci_pp": [
+      -5.763688760806918,
+      0.2881844380403509
+    ],
+    "cluster_ci_pp": [
+      -5.764105212306975,
+      0.28820526061535345
+    ]
+  },
+  "exploratory": {
+    "candidate": "M1",
+    "disagreements": 40,
+    "unique_images": 40,
+    "failure_strata": {
+      "both_success": [
+        279,
+        190,
+        10,
+        19,
+        60
+      ],
+      "A_failed": [
+        30,
+        4,
+        0,
+        7,
+        19
+      ],
+      "B_failed": [
+        9,
+        2,
+        2,
+        0,
+        5
+      ],
+      "both_failed": [
+        29,
+        6,
+        1,
+        1,
+        21
+      ]
+    },
+    "misses": {
+      "M0": {
+        "frozen_reason": {
+          "ambiguous_or_missing_output_slot": 10,
+          "value_mismatch": 8,
+          "no_corresponding_output_row": 9
+        },
+        "exact_anywhere": 13
+      },
+      "M1": {
+        "frozen_reason": {
+          "value_mismatch": 5,
+          "ambiguous_or_missing_output_slot": 5,
+          "no_corresponding_output_row": 3
+        },
+        "exact_anywhere": 6
+      }
+    },
+    "legacy_row_mismatches": 0,
+    "record_ci_pp": [
+      0.5763688760806907,
+      7.78097982708934
+    ],
+    "cluster_ci_pp": [
+      0.5763688760806907,
+      7.560404176823211
+    ]
+  },
+  "sets": {
+    "intersection": [
+      12,
+      12
+    ],
+    "union": [
+      57,
+      57
+    ],
+    "planned_only": [
+      17,
+      17
+    ],
+    "exploratory_only": [
+      28,
+      28
+    ]
+  },
+  "legacy_sample_keys": {
+    "M1": 3,
+    "M1-Para": 3
+  },
+  "legacy_exploratory_keys_verified": 40,
+  "independent_human_reviews_found": 0
+}

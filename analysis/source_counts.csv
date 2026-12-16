@@ -1,0 +1,7 @@
+seed,cohort,sources,positions,original_errors_M0,original_errors_M1_Para,original_delta,changed_errors_M0,changed_errors_M1_Para,changed_delta,both_correct_M0,both_correct_M1_Para,both_net,kept_sources,kept_original_M0,kept_original_M1_Para,kept_original_delta,other_sources,other_original_M0,other_original_M1_Para,other_original_delta,matched_fields
+20261206,Random,200,5609,703,694,-9,1439,1119,-320,3836,4137,301,196,646,656,10,4,57,38,-19,32
+20261207,Random,200,5609,662,666,4,1454,1119,-335,3847,4160,313,199,635,639,4,1,27,27,0,32
+20261208,Random,200,5609,687,686,-1,1460,1104,-356,3816,4159,343,196,625,649,24,4,62,37,-25,32
+20261206,Permuted,200,4006,478,456,-22,1254,761,-493,2561,3022,461,195,430,426,-4,5,48,30,-18,32
+20261207,Permuted,200,4006,459,517,58,1314,754,-560,2540,3002,462,194,433,440,7,6,26,77,51,32
+20261208,Permuted,200,4006,472,509,37,1272,736,-536,2555,3021,466,195,444,452,8,5,28,57,29,32

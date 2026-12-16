@@ -1,0 +1,38 @@
+{
+  "manifests": {
+    "ocr/p4_results/p4_pages.jsonl": 480,
+    "ocr2/p4_results/p4_pages.jsonl": 520,
+    "ocr4/p4_results/p4_pages_pairs.jsonl": 400,
+    "ocr3/p4_results/p4_pages_new.jsonl": 520,
+    "ocr3/p4_results/p4_pages_reused.jsonl": 400,
+    "ocr3/p4_results/p4_pages_serif.jsonl": 400,
+    "ocr3/p4_results/p4_pages_table.jsonl": 120,
+    "ocr5/p4_results/p4_pages_permuted.jsonl": 200,
+    "exp_revision/outputs/stage2/causal_pages.jsonl": 480,
+    "exp_revision/outputs/stage2/downsampled_pages.jsonl": 400,
+    "exp_revision/outputs/stage2/half_pages.jsonl": 400,
+    "exp_revision/outputs/stage2/prompt_pages.jsonl": 100,
+    "exp_revision/outputs/stage2/scan_pages.jsonl": 100
+  },
+  "data_audit": {
+    "seed": 20261206,
+    "historical_unique_text_hashes": 2700,
+    "excluded_rows": 1145,
+    "blocked_documents": 4136,
+    "unique_rendered_pages": 2740,
+    "zero_document_row_overlap": true,
+    "zero_exact_text_hash_overlap": true,
+    "zero_shared_8word_sequences": true,
+    "geometry_rejections": 1,
+    "m0_count": 1600,
+    "holdout_count": 40
+  },
+  "independent_audit": {
+    "unique_pages": 2740,
+    "source_title_count": 1192,
+    "source_paragraph_hash_count": 5151,
+    "heldout_disjoint_pages": 40,
+    "source_rows_overlap": 0,
+    "seeds_disjoint": true
+  }
+}

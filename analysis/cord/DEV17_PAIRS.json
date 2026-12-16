@@ -1,0 +1,56 @@
+{
+  "both_generated_and_located": 80,
+  "eligible_receipts": 96,
+  "mutually_exclusive_outputs": {
+    "ambiguous_boundary": 0,
+    "bad_format": 0,
+    "digit_mismatch": 3,
+    "failed": 5,
+    "format_only": 18,
+    "literal": 141,
+    "scale_or_sign": 1,
+    "unlocated": 24
+  },
+  "relaxed": {
+    "both_pass": 78,
+    "neither_pass": 15,
+    "nonpassing_side_when_only_one_passes": {
+      "ambiguous_boundary": 0,
+      "bad_format": 0,
+      "digit_mismatch": 1,
+      "failed": 0,
+      "scale_or_sign": 0,
+      "unlocated": 2
+    },
+    "one_pass": 3
+  },
+  "scope": "DEV17_validation_anonymous_pairs",
+  "single_pass_in_both_rules": 2,
+  "strict": {
+    "both_pass": 69,
+    "neither_pass": 24,
+    "nonpassing_side_when_only_one_passes": {
+      "ambiguous_boundary": 0,
+      "bad_format": 0,
+      "digit_mismatch": 1,
+      "failed": 0,
+      "format_only": 1,
+      "scale_or_sign": 0,
+      "unlocated": 1
+    },
+    "one_pass": 3
+  },
+  "unordered_pairs": {
+    "digit_mismatch + digit_mismatch": 1,
+    "digit_mismatch + literal": 1,
+    "failed + failed": 2,
+    "failed + unlocated": 1,
+    "format_only + format_only": 8,
+    "format_only + literal": 1,
+    "format_only + unlocated": 1,
+    "literal + literal": 69,
+    "literal + unlocated": 1,
+    "scale_or_sign + unlocated": 1,
+    "unlocated + unlocated": 10
+  }
+}

@@ -1,0 +1,12 @@
+cohort,reader,positions,pairs,original_pct,altered_pct,gap_pp,low_pp,high_pp
+Permuted,Tiny,73,192,12.03,30.78,18.75,16.93,20.61
+Permuted,Small,111,192,2.02,5.39,3.37,2.61,4.13
+Permuted,Base,273,192,0.03,0.18,0.16,0.05,0.29
+"Random, fixed",Tiny,73,192,10.78,23.34,12.56,11.18,13.99
+"Random, fixed",512 to 1024 Base,273,192,0.06,0.26,0.20,0.07,0.34
+Permuted,Qwen2.5-VL,576,149,3.61,7.93,4.32,3.19,5.49
+Permuted,Qwen2.5-VL,1024,149,1.51,3.68,2.17,1.27,3.09
+Permuted,"DeepSeek-OCR 2, full",145,80,3.05,19.66,16.60,13.81,19.47
+Permuted,"DeepSeek-OCR 2, half",145,156,1.64,15.21,13.57,11.19,15.94
+Permuted,"DeepSeek-OCR 2, penalty",145,113,2.21,17.98,15.77,13.37,18.28
+Random,DeepSeek-OCR 2,257,192,0.26,1.05,0.79,0.50,1.09

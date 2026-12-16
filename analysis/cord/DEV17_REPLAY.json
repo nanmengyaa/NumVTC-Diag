@@ -1,0 +1,35 @@
+{
+  "mechanical_gate": true,
+  "probes": {
+    "duplicate_strict_credit": 0,
+    "duplicate_v16_credit": 0,
+    "eligible": 96,
+    "failure_credit": 0,
+    "gold_slot": 96,
+    "missing_strict_credit": 0,
+    "missing_v16_credit": 0,
+    "parentheses_strict_credit": 0,
+    "parentheses_v16_credit": 96,
+    "percent_strict_credit": 0,
+    "percent_v16_credit": 96,
+    "reference_literal": 96,
+    "trailing_minus_strict_credit": 0,
+    "trailing_minus_v16_credit": 96,
+    "two_omissions_attempted": 72,
+    "two_omissions_located": 0,
+    "two_omissions_strict_credit": 0,
+    "two_omissions_v16_credit": 33,
+    "wrapped_strict_credit": 81,
+    "wrapped_v16_credit": 95,
+    "wrong_strict_credit": 0,
+    "wrong_v16_credit": 0
+  },
+  "records": 100,
+  "reference_flow": {
+    "competing_slots": 1,
+    "cross_row_conflict": 1,
+    "eligible": 96,
+    "missing_annotation": 2
+  },
+  "scope": "validation_reference_only"
+}

@@ -1,0 +1,162 @@
+{
+  "paired": {
+    "all": {
+      "fields": 639,
+      "format_relaxed": {
+        "both_pass": 410,
+        "neither_pass": 218,
+        "nonpassing_side": {
+          "digit_mismatch": 2,
+          "unlocated": 9
+        },
+        "one_pass": 11,
+        "receipts_with_one_pass": 8
+      },
+      "most_strict_digit_discordances_on_one_receipt": 1,
+      "receipts": 99,
+      "receipts_with_strict_digit_discordance": 2,
+      "strict": {
+        "both_pass": 368,
+        "neither_pass": 256,
+        "nonpassing_side": {
+          "digit_mismatch": 2,
+          "format_only": 4,
+          "unlocated": 9
+        },
+        "one_pass": 15,
+        "receipts_with_one_pass": 9
+      },
+      "strict_digit_discordances": 2,
+      "unordered_pairs": {
+        "digit_mismatch + digit_mismatch": 15,
+        "digit_mismatch + literal": 2,
+        "digit_mismatch + unlocated": 1,
+        "failed + failed": 6,
+        "failed + unlocated": 7,
+        "format_only + format_only": 38,
+        "format_only + literal": 4,
+        "invalid_format + invalid_format": 1,
+        "literal + literal": 368,
+        "literal + unlocated": 9,
+        "scale_or_sign + unlocated": 4,
+        "unclear + unclear": 1,
+        "unlocated + unlocated": 183
+      }
+    },
+    "price": {
+      "fields": 465,
+      "format_relaxed": {
+        "both_pass": 299,
+        "neither_pass": 157,
+        "nonpassing_side": {
+          "digit_mismatch": 2,
+          "unlocated": 7
+        },
+        "one_pass": 9,
+        "receipts_with_one_pass": 7
+      },
+      "most_strict_digit_discordances_on_one_receipt": 1,
+      "receipts": 99,
+      "receipts_with_strict_digit_discordance": 2,
+      "strict": {
+        "both_pass": 257,
+        "neither_pass": 195,
+        "nonpassing_side": {
+          "digit_mismatch": 2,
+          "format_only": 4,
+          "unlocated": 7
+        },
+        "one_pass": 13,
+        "receipts_with_one_pass": 8
+      },
+      "strict_digit_discordances": 2,
+      "unordered_pairs": {
+        "digit_mismatch + digit_mismatch": 13,
+        "digit_mismatch + literal": 2,
+        "digit_mismatch + unlocated": 1,
+        "failed + failed": 5,
+        "failed + unlocated": 6,
+        "format_only + format_only": 38,
+        "format_only + literal": 4,
+        "invalid_format + invalid_format": 1,
+        "literal + literal": 257,
+        "literal + unlocated": 7,
+        "scale_or_sign + unlocated": 4,
+        "unlocated + unlocated": 127
+      }
+    },
+    "quantity": {
+      "fields": 174,
+      "format_relaxed": {
+        "both_pass": 111,
+        "neither_pass": 61,
+        "nonpassing_side": {
+          "unlocated": 2
+        },
+        "one_pass": 2,
+        "receipts_with_one_pass": 2
+      },
+      "most_strict_digit_discordances_on_one_receipt": 0,
+      "receipts": 63,
+      "receipts_with_strict_digit_discordance": 0,
+      "strict": {
+        "both_pass": 111,
+        "neither_pass": 61,
+        "nonpassing_side": {
+          "unlocated": 2
+        },
+        "one_pass": 2,
+        "receipts_with_one_pass": 2
+      },
+      "strict_digit_discordances": 0,
+      "unordered_pairs": {
+        "digit_mismatch + digit_mismatch": 2,
+        "failed + failed": 1,
+        "failed + unlocated": 1,
+        "literal + literal": 111,
+        "literal + unlocated": 2,
+        "unclear + unclear": 1,
+        "unlocated + unlocated": 56
+      }
+    }
+  },
+  "pressure_tests": {
+    "delete_false_pass": 0,
+    "duplicate_row_false_pass": 0,
+    "eligible": 639,
+    "extra_false_pass": 0,
+    "failed_credit": 0,
+    "one_digit_false_pass": 0,
+    "one_digit_not_classified": 0,
+    "removed_row_credit": 0,
+    "self_check_errors": 0,
+    "swap_attempts": 6,
+    "swap_false_pass": 0
+  },
+  "records": 100,
+  "reference_flow": {
+    "other": {
+      "containing_digits": 69,
+      "entries": 311
+    },
+    "price": {
+      "eligible": 465,
+      "entries": 568,
+      "unsupported_value": 15,
+      "weak_or_repeated_label": 88
+    },
+    "prior_total": {
+      "containing_digits": 98,
+      "entries": 98
+    },
+    "quantity": {
+      "eligible": 174,
+      "entries": 242,
+      "unclear_boundaries": 1,
+      "unsupported_value": 36,
+      "weak_or_repeated_label": 31
+    }
+  },
+  "reference_gate": true,
+  "scope": "CORD_v2_validation_existing_outputs_only"
+}

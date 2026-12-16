@@ -1,0 +1,28 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "Pillow": "13.0.0",
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "transformers": "4.46.3",
+    "tokenizers": "0.20.3",
+    "safetensors": "0.8.0",
+    "accelerate": "1.15.0",
+    "einops": "0.8.2",
+    "addict": "2.4.0",
+    "easydict": "1.13"
+  },
+  "implementation_sha256": {
+    "21_run_ocr.py": "db383cb80ae0e81455f6dc1d4140f16fe23d007b9f223bd5ea1a5b9dcee3814e",
+    "model.py": "29101344f2f57ef468f39a2e4b785536b51b02582f9257248a193d546fb3ac57",
+    "configuration_deepseek_v2.py": "6ab21f29a4722e26fa28c8e0d4277591689a598df17cf6c712330e8f62b3fc7c",
+    "conversation.py": "ec7b6ce89bcda643de1f43269ffa66a7b2e65dc3ed30e427958f776546b4ba03",
+    "deepencoder.py": "0ae2fb6d1e5ae8cf100fc32f854830acd08c821a0a1f23a94a76588c222ddcf2",
+    "modeling_deepseekocr.py": "5835e0b9e1942fe36df9123009d1d80a2b78ccbe6a2d535668a6561e3d4068b1",
+    "modeling_deepseekv2.py": "69184a0493d1fdac21c360f9f9eabc5b5af3188e0265df44cfaeafc44f9095e3",
+    "processor_config.json": "0fe7ba9aa6b967a90e4af40d43c8030cbdd3dbcfbb387b8907625d5e54f0dbbe",
+    "special_tokens_map.json": "ab4bd57ce17d62e39e0a39e739de1e407484f090f0b2c7e391312bca7a5b061a"
+  }
+}
