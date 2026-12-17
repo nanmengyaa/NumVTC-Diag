@@ -2,7 +2,7 @@
 
 Can an OCR system follow a change to a printed number when its position stays fixed? This repository accompanies *Does Compressed OCR Follow the Printed Number?* It provides a CPU demonstration, reproducible checks of the aggregate results, and separate instructions for rebuilding the training inputs.
 
-In the planned comparison, CF-LoRA improved paired accuracy on synthetic paragraphs across three fits. Exact receipt totals on SROIE fell from 215 to 206 out of 347. These results do not establish an improvement on real receipts.
+Across three matched training seeds, CF-LoRA improved paired accuracy over Standard LoRA on both synthetic paragraph cohorts. In the planned SROIE comparison, CF-LoRA recovered 206 of 347 receipt totals exactly, compared with 215 for Standard LoRA. The improvement on edited numbers did not translate into a clear improvement on receipt totals.
 
 | Study name | Code identifier | Training pages | Number-span tokens |
 |---|---|---|---:|
@@ -29,7 +29,7 @@ The demonstration renders two 1280 × 1280 pages in temporary storage, checks un
 
 ## Verify results and render figures
 
-Keep the environment active and Python assertions enabled. The output directory must be new.
+Keep the environment active and Python assertions enabled. Use new directories for both outputs. The final command regenerates and checks the three CSV displays described in [REPLAY.md](REPLAY.md).
 
 ~~~sh
 python -IB verify.py
@@ -37,15 +37,16 @@ python -IB reproduce.py doctor
 python -IB reproduce.py plan
 python -IB reproduce.py fixtures
 python -IB analysis/render.py ../numvtc-figures
+python -IB analysis/verify_support.py ../numvtc-tables
 ~~~
 
-Verification checks the release digests, compiles the sources, verifies fonts, runs the demo, aggregate checks and 49 CORD fixture tests, then tests staging and rendering. Keep assertions enabled. The final command saves five PDFs and eight LaTeX table files under manuscript/ and supplement/ inside the **new output directory**. It refuses an existing destination. A different font or PDF backend may break byte comparisons. Preserve the reference hashes and investigate the environment if this happens.
+Verification checks the release digests, compiles the sources, verifies fonts, runs the demo, aggregate checks and 49 CORD fixture tests, then tests staging and rendering. Keep assertions enabled. The render command saves five PDFs and eight LaTeX table files under manuscript/ and supplement/ inside the **new output directory**. It refuses an existing destination. A different font or PDF backend may break byte comparisons. Preserve the reference hashes and investigate the environment if this happens.
 
 The doctor checks the original protocol, fonts and script names, and reports package versions. The plan prints nine training and decoding command pairs without executing them. Fixtures test a fabricated receipt archive and input failures in temporary folders. They need no source data or DEV17 archive.
 
 Figure 4 and Table S32 show the post hoc breakdown of retention and recovery. Each run is scored separately. Retention conditions on paired successes by Standard LoRA, recovery on the remaining positions. All counts use the 200 source pairs per cohort, including flagged pages.
 
-**Figure and table limits.** Figure 1 omits the original example in panel a. Figure 2 substitutes invented surrounding words. Figure 3 illustrates scoring on invented sequences. Table 1 compares training and inference budgets. The three complete figures (3, 4 and S9) are compared with reference file hashes. Table 2 and Table 5 are snapshots. Table 3A reports three paired runs. Table 3B mixes snapshots with checked adapter rates. Table 4 uses released aggregate cells. See [INDEX.md](INDEX.md) for the distinction between checking values and regenerating an asset.
+**Figure and table limits.** Figure 1 omits the original example in panel a. Figure 2 substitutes invented surrounding words. Figure 3 illustrates scoring on invented sequences. Table 1 compares training and inference budgets. The three complete figures (3, 4 and S9) are compared with reference file hashes. The CPU workflow checks Table 2 rates and intervals, all reported rates in Table 3B and all reported metrics in Table 5 from aggregates. Table 3A reports three paired runs. For Table 4 the CPU workflow checks the three adapters’ exact total counts and selected contrasts. It does not reconstruct the original row alignments, date scores or all five readers’ results. See [INDEX.md](INDEX.md) for the distinction between checking values and regenerating an asset.
 
 ## Select an environment
 
@@ -59,7 +60,7 @@ Use separate environments. The two model inventories list direct dependencies. N
 
 ## Starting from external data
 
-Read [DATA_ACCESS.md](DATA_ACCESS.md) and [REBUILD.md](REBUILD.md) before running these commands. The following independent route needs a separate DeepSeek environment, three authorized WikiText files and a reviewed local DeepSeek-OCR snapshot. Set WIKI, DS and WORK as described in the guide. The build uses the tokenizer, renders pages and prepares data. It does not fit a model. Use a new, private directory for WORK.
+For the three pinned upstream model alternatives, see [file comparisons and local preparation](DATA_ACCESS.md#alternative-provider-for-model-files). Read [DATA_ACCESS.md](DATA_ACCESS.md) and [REBUILD.md](REBUILD.md) before running these commands. The following independent route needs a separate DeepSeek environment, three authorized WikiText files and a reviewed local DeepSeek-OCR snapshot. Set WIKI, DS and WORK as described in the guide. The build uses the tokenizer, renders pages and prepares data. It does not fit a model. Use a new, private directory for WORK.
 
 ~~~sh
 python3 -IB reproduce.py doctor --wiki "$WIKI" --deepseek "$DS"
@@ -82,7 +83,7 @@ The [nine adapter routes](resources/adapter_routes.csv) cover M0, M1-Para and M1
 | Invented examples | demo.py and cord/test*.py | Rendering, alignment, failure and location controls |
 | Aggregate arithmetic | stats/recompute.py, analysis/check_endpoints.py, analysis/check_counts.py | Counts, selected contrasts and cross-table identities |
 | Stored resampling distributions | analysis/replay.py, analysis/dense_replay.py | Percentiles from archived draws. No new page sampling in the public run |
-| Frozen displays | analysis/diagnostics.csv, first_run.csv, mechanism.csv | Values transcribed from the study. Selected rates can also be computed from counts |
+| Main tables | analysis/verify_support.py | Recompute diagnostics, first-run and mechanism statistics with stored design labels. See [REPLAY.md](REPLAY.md) |
 | Restricted scored records | analysis/rebuild_statistics.py | Rebuilds five files from prior per-page scoring, given external inputs |
 | Raw pages and model outputs | [PIPELINE.md](PIPELINE.md) | Historical stage commands, required evidence and blocks to independent execution |
 
@@ -94,4 +95,6 @@ The historical machines included RTX 5880 Ada and RTX A6000 GPUs. The main Tiny 
 
 The human-readable config.json summarizes the unchanged v14.7 settings. The resources directory includes the original stage-2 research protocol in Chinese as an immutable input with its original checksum. An English guide accompanies it in REBUILD.md. Historical programs retain their own constants. provenance.csv binds 55 modules to the server and portable snapshots. extensions.csv covers 31 additional modules, including the sensitivity functions extracted without the private review generator. SHA256SUMS at the root covers the distributed files except itself. The separate cord/SHA256SUMS records the original DEV17 package identity for sealed predictions. Some entries refer to internal files deliberately omitted here. Use the root manifest for release verification. Do not replace the historical manifest.
 
-This repository is private. No project license has been assigned. Public redistribution of the code, protocol and aggregate results requires separate clearance. See [RIGHTS.md](RIGHTS.md) for upstream terms and outstanding permissions.
+## Access and reuse
+
+This repository provides the study code, protocol, invented examples and selected aggregate results for inspection and reproduction. No project-wide license has been granted. Please review [RIGHTS.md](RIGHTS.md) before reuse. Obtain third-party datasets and models directly from their providers under the applicable terms in [DATA_ACCESS.md](DATA_ACCESS.md). The CPU checks use the files in this repository and installed dependencies only.

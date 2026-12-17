@@ -66,7 +66,7 @@ def main():
     run("analysis/verify_assets.py", "Matplotlib fonts", fonts)
     for script in ("demo", "stats/recompute", "analysis/audit_check", "analysis/replay",
                    "analysis/joint", "analysis/dense_replay", "analysis/check_counts",
-                   "analysis/check_endpoints", "cord/v16/verify_summary"):
+                   "analysis/check_endpoints", "analysis/verify_support", "cord/v16/verify_summary"):
         run(script + ".py")
     for folder in ("cord/v16", "cord"):
         run("-m", "unittest", "discover", "-s", folder)

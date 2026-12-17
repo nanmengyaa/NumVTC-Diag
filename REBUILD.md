@@ -8,6 +8,8 @@
 
 ## Acquire inputs
 
+If a historical model URL is unavailable, see the [checked alternative sources](DATA_ACCESS.md#alternative-provider-for-model-files). Use the verified local view as the snapshot path. The original file checks still apply.
+
 Read [DATA_ACCESS.md](DATA_ACCESS.md) and verify usage rights first. The procedure is local. Place the following three files under WIKI/wikitext-103-raw-v1/ using the provider's pinned [WikiText-103 raw v1 tree](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1).
 
 | File | Role |
@@ -64,7 +66,7 @@ The mapping for each of nine attempts, with an original SHA-256 and a new destin
 | Recipe | Pages | Supervised number-span tokens | Role |
 |---|---|---:|---|
 | M0 | 1,600 natural | 70,175 | Matched reference |
-| M1-Para | 600 original, 500 random, 500 permuted | 70,175 | Planned paragraph contrast |
+| M1-Para | 600 original, 500 random, 500 permuted | 70,175 | Matched paragraph comparison |
 | M1 | 500 original, 500 random, 400 permuted, 200 tables | 176,815 | Exploratory mixed supervision |
 
 The plan command prints commands only. The following loop explicitly trains and decodes new readers. Set GPU_INDEX to one idle physical device index. The historical GPU migration and completion receipts are specific to those fits. The original archive is not a destination for new work. Stop if a stage fails.
@@ -84,6 +86,10 @@ python3 -IB reproduce.py score "$WORK"
 Each adapter is written under WORK/experiment/exp_revision/outputs/stage16_paa_v14/runs/SEED/MODEL/adapter.pt. The first seed is copied there after checking its own receipt. New decoding uses the original fresh evaluator, including five single-image and five batch preflight readings per cohort. No historical outputs are reused. The score stage checks run receipts, batch order, target identity and generation flags and calls the existing page alignment, full-sequence edit and paired bootstrap routines. The expected outputs in WORK/independent_results are seed_rates.csv, seed_contrasts.csv and seed_results.json. These are new estimates covering five synthetic cohorts and the planned M1-Para versus M0 contrast. The 1,206 rate rows and 804 contrast rows in a complete three-recipe run have a different scope from the four-recipe archive. Early auxiliary readers and restoration or prior diagnostics require separate inputs.
 
 ## SROIE on authorized local files
+
+To check aggregate total counts and saved contrasts for the three adapters, run `python -IB stats/recompute.py` from the repository root. This check requires no receipt images or individual predictions.
+
+The commands below cover input verification and scoring. The second command requires three sets of independently supplied readings. It does not generate them from the receipt images. The historical readings are excluded from this distribution.
 
 Obtain the [version 4 mirror](https://www.kaggle.com/datasets/urbikn/sroie-datasetv2/versions/4) only under an applicable authorization. SROIE_ZIP must be a local archive with SROIE2019/train and SROIE2019/test trees containing img, box and entities members. The first command inspects the directory and image bytes, including test image bytes for duplicate detection. It does not decode test annotations. Use a private temporary directory. Only run the second command if authorized to evaluate pre-existing locked readings against the test annotations.
 

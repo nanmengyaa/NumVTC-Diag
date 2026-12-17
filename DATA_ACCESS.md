@@ -40,7 +40,7 @@ python3 -IB analysis/verify_assets.py deepseek-ai/DeepSeek-OCR-2 "$DS2"
 python3 -IB analysis/verify_assets.py Qwen/Qwen2.5-VL-7B-Instruct "$QWEN"
 ~~~
 
-The current Qwen card does not establish the license at the recorded ModelScope commit. No matching license file was found in that snapshot. The release provides only file names and digests for that model. No historical weight or implementation license has been inferred from a current card. See [RIGHTS.md](RIGHTS.md) for unresolved items.
+The current Qwen card does not establish the license at the recorded ModelScope commit. No matching license file was found in that snapshot. All 14 files match the independently available pinned Hugging Face source documented below. No historical weight or implementation license has been inferred from a current card. See [RIGHTS.md](RIGHTS.md) for unresolved items.
 
 ## Missing material and alternatives
 
@@ -62,3 +62,30 @@ cohort,condition,order,targets,words,a_substitution,a_deletion,a_word_edits,a_fa
 ~~~
 
 Use validation with original and replaced, then permuted with original and permuted. The order column is an ordinal from 0 through 199 within each block. The two versions of a source share its ordinal. A is M0 and B is M1-Para. targets counts eligible target spans including unchanged controls only where the frozen target selection permits them. words counts reference words after masking numbers. Substitution includes format and other substitutions. Failure is a binary flag. No failed row is discarded. The optional script checks the counts against archived aggregate distributions. The ordered file remains on the server. It cannot be reconstructed uniquely from the public candidate aggregates.
+
+## Finding and crediting the precise inputs
+
+* **WikiText.** Credit Stephen Merity, Caiming Xiong, James Bradbury and Richard Socher, [Pointer Sentinel Mixture Models](https://arxiv.org/abs/1609.07843), and the contributors to the underlying English Wikipedia articles. The [pinned directory metadata](https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1) reports matching byte sizes and LFS SHA-256 values for all three files in input_fingerprints.csv. Use the three names in REBUILD.md only. Record article sources, revision histories, author credits, license versions and changes where applicable. Page rendering, number replacement, digit permutation and changes to context are modifications. The corpus citation alone cannot establish article-level compliance. Keep passages, page crops and derived images private unless cleared.
+* **SROIE.** Select version 4 explicitly at the mirror. Check the [metadata endpoint](https://api.kaggle.com/v1/datasets/view/urbikn/sroie-datasetv2) for dataset ID 1569295, reference urbikn/sroie-datasetv2, version 4 dated 2021-12-12. Current metadata can move to a newer version. Confirm the version record on the version-specific page and retain the acquisition date, terms, URL and a local SHA-256 privately. The provider describes 973 scans and credits the ICDAR organizers. Those statements do not grant reuse rights. The old range downloader is historical code only. Use the offline reader in REBUILD.md only after authorization. Stop if the provider, version or scope is uncertain. Aggregate CPU checks do not require a download.
+* **CORD.** The single validation entry in cord/v16/source.json matches the pinned provider's LFS size and hash. Use that entry's exact URL if eligible. Keep source and transformed data private. A complete corpus download is unnecessary.
+
+## Alternative provider for model files
+
+The following are separately identifiable sources for reconstruction. The paper records ModelScope acquisition. The [file comparison](resources/provider_matches.csv) uses the named Hugging Face repositories at fixed commits. LFS files were checked by SHA-256, regular files by Git blob ID against the local bytes. The final check always uses historical file SHA-256. No remote implementation is bundled.
+
+| Tag | Official source | Direct matches and preparation |
+|---|---|---|
+| ds | [DeepSeek-OCR](https://huggingface.co/deepseek-ai/DeepSeek-OCR/tree/9f30c71f441d010e5429c532364a86705536c53a) | 13 of 15. The MIT notice matches after CRLF to LF conversion. Reconstruct the provider metadata file. Retain the original notices |
+| ds2 | [DeepSeek-OCR-2](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/tree/aaa02f3811945a91062062994c5c4a3f4c0af2b0) | 14 of 15. Reconstruct the provider metadata file. Check the Apache 2.0 notice and component terms |
+| qwen | [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5) | 14 of 14 including five weight shards. The [pinned card](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/blob/cc594898137f460bfe9f0759e9844b3ce807cfb5/README.md) declares Apache 2.0. Historical ModelScope terms remain unconfirmed |
+
+Obtain the desired revision directly under its provider's terms. Keep the snapshot, all notices and its symlink targets available. Use an absolute path for the local snapshot and a fresh output path in an existing private directory outside the project. Run only the relevant lines.
+
+~~~sh
+python -IB analysis/check_provider.py ds "$HF_DS" "$DS"
+python -IB analysis/check_provider.py ds2 "$HF_DS2" "$DS2"
+python -IB analysis/check_provider.py qwen "$HF_QWEN" "$QWEN"
+python -IB reproduce.py doctor --deepseek "$DS" --qwen "$QWEN"
+~~~
+
+The check creates a local symlink view. For both DeepSeek models it writes the 76-byte configuration.json required by the original inventory, including the historical allow_remote setting. It does not import any model, execute provider code or change a snapshot. Keep this view private and review code before any subsequent loading. The principal build needs only DS. See [REBUILD.md](REBUILD.md) for the next steps. A file match supplies no evidence about delivery of past adapters or exact GPU outputs.

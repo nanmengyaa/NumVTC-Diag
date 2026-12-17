@@ -221,3 +221,9 @@
 !/stats/seed_contrasts.csv
 !/stats/seed_counts.csv
 !/verify.py
+!/analysis/extract_support.py
+!/analysis/verify_support.py
+!/analysis/table_support.json
+!/resources/provider_matches.csv
+!/analysis/check_provider.py
+!/REPLAY.md
